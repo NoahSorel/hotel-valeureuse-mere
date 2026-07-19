@@ -4,11 +4,14 @@ FROM php:8.2-apache
 RUN apt-get update && apt-get install -y \
     libzip-dev \
     libicu-dev \
+    libonig-dev \
+    libxml2-dev \
+    libcurl4-openssl-dev \
     zip \
     unzip \
     git \
     && docker-php-ext-configure intl \
-    && docker-php-ext-install zip intl
+    && docker-php-ext-install zip intl mbstring xml curl mysqli pdo_mysql
 
 # 2. Installer Composer globalement dans le conteneur
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
