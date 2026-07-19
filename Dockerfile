@@ -23,7 +23,8 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.
 COPY . /var/www/html/
 
 # 6. Exécuter Composer pour installer le dossier 'vendor' directement sur Render
-RUN composer install --no-dev --optimize-autoloader
+# 6. Exécuter Composer en ignorant les restrictions de plateforme
+RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 
 # 7. Donner les bonnes permissions au dossier de cache
 RUN chown -R www-data:www-data /var/www/html/writable
