@@ -3,10 +3,12 @@ FROM php:8.2-apache
 # 1. Installer les outils nécessaires et l'extension zip (requise par Composer)
 RUN apt-get update && apt-get install -y \
     libzip-dev \
+    libicu-dev \
     zip \
     unzip \
     git \
-    && docker-php-ext-install zip
+    && docker-php-ext-configure intl \
+    && docker-php-ext-install zip intl
 
 # 2. Installer Composer globalement dans le conteneur
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
